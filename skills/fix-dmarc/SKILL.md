@@ -25,10 +25,8 @@ on the next action, so the user never has to ask "what now?".
 
 ## Flow
 
-1. **Scan.** Call `scan_domain`. It saves a report page that anyone who types
-   its address can open (unlisted: kept out of search engines and the sitemap),
-   and so does `build_dmarc_upgrade` (it scans fresh too): if the user wants the
-   domain kept private, run neither and say why. Read DMARC, SPF and DKIM failing-first: `temperror` is a lookup
+1. **Scan.** Call `scan_domain`. A scan through this plugin returns its report in the chat and an unlisted link only you have; it creates no public page.
+   `build_dmarc_upgrade` scans fresh too and creates no public page either. Read DMARC, SPF and DKIM failing-first: `temperror` is a lookup
    that did not complete, never a failure; `info` is "not found", never a
    failure. If the report has `not_registered: true`, the domain does not
    resolve: propose no records and ask which domain they meant.

@@ -2,7 +2,7 @@
   "mcpServers": {
     "dns-doctor": {
       "type": "http",
-      "url": "https://dnsdoctor.dev/mcp"
+      "url": "https://dnsdoctor.dev/mcp?via=claude-plugin"
     }
   }
 }
