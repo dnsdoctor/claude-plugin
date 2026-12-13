@@ -2,7 +2,7 @@
 name: dns-doctor
 description: Use when the user wants to look up DNS records, verify a DNS change, check propagation across regions, read domain registration or expiry, or diagnose SPF, DKIM, DMARC and email deliverability problems. Also covers provider-issued email DNS verification, reverse DNS, blacklists, parked-domain hardening, BIMI logo setup and linked-account monitoring. Returns observed DNS evidence and engine-validated fix records; never invents a record.
 license: Apache-2.0
-compatibility: Talks to the DNS Doctor MCP server at https://dnsdoctor.dev/mcp (hosted) or via the local `@dnsdoctor/mcp` stdio client; needs outbound HTTPS.
+compatibility: Talks to the DNS Doctor MCP server at https://dnsdoctor.dev/mcp (hosted); needs outbound HTTPS.
 metadata:
   homepage: https://dnsdoctor.dev/methodology
   author: DNS Doctor
@@ -50,8 +50,7 @@ link. Keep website access available when setup continues in chat.
 
 ## What this skill sends, and where
 
-Every tool call goes to one host, `https://dnsdoctor.dev` (or the local `@dnsdoctor/mcp`
-client, which calls the same public API). What leaves the machine is exactly what the user
+Every tool call goes to one host, `https://dnsdoctor.dev`. What leaves the machine is exactly what the user
 asked to check: a domain name, and for the focused tools a record name, an IP address, a DKIM
 selector, a pasted DMARC record, or an uploaded DMARC report. Nothing else is read or sent — no
 files, no message contents. You never read a credential from the user's machine and never ask
@@ -107,15 +106,9 @@ Reach for it whenever a user describes any of:
 
 ## Connect to the server
 
-The tools come from the DNS Doctor MCP server. Two ways to reach it:
-
-- **Streamable HTTP (default, no setup):** `https://dnsdoctor.dev/mcp` — anonymous
-  access exposes all the scanner tools. This plugin's MCP configuration already points
-  here.
-- **Local stdio:** `npx -y @dnsdoctor/mcp@1.23.3` — the same 30 tools, run as a local
-  process that calls the public DNS Doctor REST API. Use it when your client
-  prefers stdio, or when you want the server under your own supervision. Its README
-  explains account access for the monitoring reads.
+The tools come from the hosted DNS Doctor MCP server, `https://dnsdoctor.dev/mcp`
+(Streamable HTTP, no setup); this plugin's MCP configuration already points here.
+Anonymous access exposes all the scanner tools.
 
 The diagnosis tools need no token and are enough for a one-off
 diagnosis. An API token (`Authorization: Bearer dnsd_…`) additionally unlocks:

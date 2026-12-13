@@ -117,12 +117,6 @@ manage your own monitored domains. The first time a request needs one, Claude
 asks you to connect your DNS Doctor account through the server's sign-in
 (OAuth), so the plugin never handles a token.
 
-### Local stdio instead
-
-This plugin uses the hosted server. If you would rather run DNS Doctor as a local
-stdio MCP server, the npm client `@dnsdoctor/mcp` lives in its own repository:
-[dnsdoctor/mcp](https://github.com/dnsdoctor/mcp).
-
 ## Worked example
 
 > **You:** Our invoices keep landing in customers' spam. Domain is `example.com`.
