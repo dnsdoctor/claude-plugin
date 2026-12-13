@@ -25,8 +25,9 @@ on the next action, so the user never has to ask "what now?".
 
 ## Flow
 
-1. **Scan.** Call `scan_domain`. It publishes a public report page, and so
-   does `build_dmarc_upgrade` (it scans fresh too): if the user wants the
+1. **Scan.** Call `scan_domain`. It saves a report page that anyone who types
+   its address can open (unlisted: kept out of search engines and the sitemap),
+   and so does `build_dmarc_upgrade` (it scans fresh too): if the user wants the
    domain kept private, run neither and say why. Read DMARC, SPF and DKIM failing-first: `temperror` is a lookup
    that did not complete, never a failure; `info` is "not found", never a
    failure. If the report has `not_registered: true`, the domain does not

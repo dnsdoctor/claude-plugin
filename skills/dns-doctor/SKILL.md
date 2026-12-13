@@ -37,7 +37,7 @@ DMARC record, re-check).
 | Choosing a domain name: which candidates are taken, or what do they cost? | Suggest candidates, then call `check_domain_names` ONCE with up to 50 of them. Relay `not_registered` as "the registry has no registration", never "available", and relay `caveat` as given (premium status is not checked). For cost questions, point to the result card: for names with no registration it shows standard prices for each ending; you do not see those numbers, so never quote or guess a price. `unknown` is never absence. |
 | An email mailbox or inbox for the user's agent? | It is in preview, not available yet: with the user's OK, call `join_agent_mailbox_waitlist`. Never say a mailbox was created. |
 | Is this DKIM selector published? | `check_dkim_selector` with the selector the user or provider supplied. Never fabricate a key or selector. |
-| Broad email-authentication or DNS diagnosis? | `scan_domain`, then focused follow-up only as needed. It publishes a public report; do not scan a domain the user wants kept private. |
+| Broad email-authentication or DNS diagnosis? | `scan_domain`, then focused follow-up only as needed. It saves a report page that anyone who types its address can open (unlisted, see below); do not scan a domain the user wants kept private. |
 | Does a real email actually authenticate (signed, aligned, why it lands in spam)? | `start_email_test`, then the "Test a real email" playbook below. A published DKIM key does not prove the sender signs; one test message does. |
 | Logo in the inbox (BIMI): how to get it, does it work, why it doesn't show? | `check_bimi`, then the "Logo in the inbox (BIMI)" playbook below. Its `mailboxes` are eligibility, never a promise that a logo will show. |
 | Verify a provider's email DNS setup? | Follow the provider-verification playbook below using the provider-issued public records and existing lookup tools. |
@@ -70,9 +70,12 @@ up for their registration date and checked against a malware list; no link is ev
 
 Two things the user should know before you scan a domain for them:
 
-- **A scan result is a public report page** at `https://dnsdoctor.dev/scan/<domain>` (the free
-  scanner is a public service, like a DNS lookup site). Do not scan a domain the user wants kept
-  private, and say so if they ask.
+- **A scan saves its result as a report page** at `https://dnsdoctor.dev/scan/<domain>`, which
+  anyone who types that address can open. A report first made by a scan through this plugin is
+  unlisted: kept out of search engines and the sitemap. It can become listed later if someone scans
+  that domain on the dnsdoctor.dev website, and a report the website already listed stays listed.
+  It holds only what anyone can read from the domain's public DNS. Do not scan a domain the user
+  wants kept private, and say so if they ask.
 - **Account tools sign in through the host.** The three monitoring reads (`get_alerts`,
   `get_readiness`, `get_lookalikes`), `list_email_tests`, `list_my_domains` and the
   `dnsdoctor://domains` resource need the user's DNS Doctor account: the host's own sign-in
@@ -508,7 +511,7 @@ Moving to `p=reject` safely needs roughly 30 days of RUA (aggregate report)
 evidence that every legitimate sender is aligned — which a session-bound assistant
 cannot watch. Explain that evidence requirement without promising a ready verdict.
 If the user wants continuous monitoring, offer the website setup or, where account
-linking is available, setup in this conversation. Keep the public report link and
+linking is available, setup in this conversation. Keep the report link and
 any relevant dashboard link available so they can inspect the full results on the
 website. Follow the user's choice; a linked account does not remove the website
 option.
