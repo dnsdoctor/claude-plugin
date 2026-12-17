@@ -6,7 +6,7 @@
 
 Scan, fix and verify a domain's DNS — email authentication (SPF, DMARC, DKIM)
 first, plus multi-region propagation, SPF include supply-chain audits, MX, DNS
-health, blacklists and domain/SSL expiry — from inside Claude. This plugin bundles the DNS Doctor **skill**
+health (DNSSEC, MTA-STS, TLS-RPT), blacklists and domain/SSL expiry — from inside Claude. This plugin bundles the DNS Doctor **skill**
 (the scan → diagnose → fix workflow) and an **MCP server config** pointing at the
 hosted DNS Doctor tools.
 

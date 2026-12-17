@@ -75,7 +75,7 @@ Pick a fact only from the heading for the finding you are explaining, and use
 at most one per reply. Quote it as written or shorter and never add a number it
 does not state. Each fact names its source in the comment after it. "Our
 numbers" are DNS Doctor's own scans: aggregates only, the domains we last
-checked in October 2026 that have email set up (they publish MX records).
+checked in November 2026 that have email set up (they publish MX records).
 Where the DNS Doctor result card is shown it may carry its own short tip from
 this list, so add no fact of your own there.
 
@@ -93,12 +93,12 @@ this list, so add no fact of your own there.
   <!-- source: Microsoft, 2025, https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730 -->
 - Phishing and spoofing was the crime most often reported to the FBI in 2025: 191,561 complaints.
   <!-- source: FBI IC3 2025 Annual Report, https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf -->
-- Our numbers: of the 483 domains with email that DNS Doctor last checked in October 2026, 28% had no DMARC record.
-  <!-- source: DNS Doctor scans, October 2026, scripts/skill_stats.sql (dmarc_none_found_pct) -->
+- Our numbers: of the 589 domains with email that DNS Doctor last checked in November 2026, 31% had no DMARC record.
+  <!-- source: DNS Doctor scans, November 2026, scripts/skill_stats.sql (dmarc_none_found_pct) -->
 - Only about half (52.1%) of the world's 1.8 million busiest websites had a DMARC record in early 2026.
   <!-- source: EasyDMARC 2026 DMARC Adoption Report (top 1.8M domains), https://easydmarc.com/blog/easydmarc-releases-2026-dmarc-adoption-report/ -->
 - Since April 2025, GoDaddy adds a DMARC record set to `p=quarantine` to every domain newly bought or transferred there.
-  <!-- source: GoDaddy, 2025 (checked 2026-11), https://www.godaddy.com/resources/skills/enhancing-domain-security-dmarc-implementation -->
+  <!-- source: GoDaddy, 2025 (checked 2026-12), https://www.godaddy.com/resources/skills/enhancing-domain-security-dmarc-implementation -->
 
 #### DMARC at `p=none` (`DMARC is published but p=none`)
 
@@ -108,11 +108,11 @@ this list, so add no fact of your own there.
   <!-- source: RFC 7489 §6.3 (ri default 86400 seconds), https://www.rfc-editor.org/rfc/rfc7489.html#section-6.3 -->
 - Each report counts the mail sent as your domain and whether it passed SPF and DKIM.
   <!-- source: RFC 7489 §7.2, https://www.rfc-editor.org/rfc/rfc7489.html#section-7.2 -->
-- Our numbers: of 483 domains with email we checked in October 2026, 35% were at `p=none`.
-  <!-- source: DNS Doctor scans, October 2026, scripts/skill_stats.sql (dmarc_p_none_pct) -->
-- Of the top million websites that publish DMARC, fewer than half (46.9%) ask providers to block or junk fake mail.
+- Our numbers: of 589 domains with email we checked in November 2026, 38% were at `p=none`.
+  <!-- source: DNS Doctor scans, November 2026, scripts/skill_stats.sql (dmarc_p_none_pct) -->
+- Of the top million websites that publish DMARC, fewer than half (46.9%) ask providers to block or junk all failing mail.
   <!-- source: Internet Society Pulse, Tranco top 1M, July 2026, https://pulse.internetsociety.org/en/blog/two-providers-a-stubborn-plateau-and-a-very-long-tail-email-in-the-tranco-top-1m/ -->
-- 95% of Fortune 500 companies publish DMARC, and more than 80% of them have moved past `p=none`.
+- 95% of Fortune 500 companies publish DMARC, and more than 80% have moved past `p=none`.
   <!-- source: EasyDMARC 2026 DMARC Adoption Report, https://easydmarc.com/blog/easydmarc-releases-2026-dmarc-adoption-report/ -->
 
 #### DMARC without a `rua=` address (no reports requested)
@@ -137,9 +137,9 @@ this list, so add no fact of your own there.
   <!-- source: RFC 7960 §1 and §2.2, https://www.rfc-editor.org/rfc/rfc7960.html -->
 - DMARC reports are worth reading after enforcing: a new or broken sender shows up there first.
   <!-- source: RFC 7489 §7.2 (reports carry per-source SPF/DKIM results), https://www.rfc-editor.org/rfc/rfc7489.html#section-7.2 -->
-- Our numbers: of 483 domains with email we checked in October 2026, 36% were at `p=quarantine` or `p=reject` (21.5% and 14.5%).
-  <!-- source: DNS Doctor scans, October 2026, scripts/skill_stats.sql (dmarc_quarantine_pct, dmarc_reject_pct) -->
-- Among the 5,000 largest US organisations, 38.4% of domains are at `p=reject` and 22% at `p=quarantine`.
+- Our numbers: of 589 domains with email we checked in November 2026, 31% were at `p=quarantine` or `p=reject` (18.2% and 12.4%).
+  <!-- source: DNS Doctor scans, November 2026, scripts/skill_stats.sql (dmarc_quarantine_pct, dmarc_reject_pct) -->
+- Among the largest organisations in each US state (5,000 domains), 38.4% are at `p=reject` and 22% at `p=quarantine`.
   <!-- source: Red Sift US DMARC adoption report, March-June 2026, https://findthephish.redsift.com/blog/us-dmarc-adoption-report -->
 
 #### No SPF record (`No SPF record found`)
@@ -148,8 +148,8 @@ this list, so add no fact of your own there.
   <!-- source: Google, 2024, https://support.google.com/a/answer/81126 -->
 - Bulk senders to Yahoo need both SPF and DKIM.
   <!-- source: Yahoo, 2024, https://senders.yahooinc.com/best-practices/ -->
-- Our numbers: of 483 domains with email we checked in October 2026, 7.5% had no SPF record.
-  <!-- source: DNS Doctor scans, October 2026, scripts/skill_stats.sql (spf_missing_pct) -->
+- Our numbers: of 589 domains with email we checked in November 2026, 5.6% had no SPF record.
+  <!-- source: DNS Doctor scans, November 2026, scripts/skill_stats.sql (spf_missing_pct) -->
 
 #### Two SPF records (`SPF record is invalid` because a second record exists)
 
@@ -165,8 +165,8 @@ this list, so add no fact of your own there.
 
 #### SPF ends in `~all` (observation only: SPF is diagnose-only, never propose changing it)
 
-- Our numbers: of the SPF records we found in October 2026 on domains with email, 53% end in `~all`.
-  <!-- source: DNS Doctor scans, October 2026, scripts/skill_stats.sql (spf_softfail_pct_of_found) -->
+- Our numbers: of the SPF records we found in November 2026 on domains with email, 66% end in `~all`.
+  <!-- source: DNS Doctor scans, November 2026, scripts/skill_stats.sql (spf_softfail_pct_of_found) -->
 
 #### DKIM not found (`DKIM: checked common selectors, none found`)
 
@@ -181,8 +181,8 @@ this list, so add no fact of your own there.
 
 - 1024-bit DKIM keys still work; 2048 bits is recommended where your email provider offers it.
   <!-- source: RFC 8301 §3.2 (MUST at least 1024, SHOULD 2048), https://www.rfc-editor.org/rfc/rfc8301.html#section-3.2 -->
-- Our numbers: of the DKIM keys we found in October 2026 on domains with email, 28% were 1024-bit.
-  <!-- source: DNS Doctor scans, October 2026, scripts/skill_stats.sql (dkim_1024_pct_of_found) -->
+- Our numbers: of the DKIM keys we found in November 2026 on domains with email, 23% were 1024-bit.
+  <!-- source: DNS Doctor scans, November 2026, scripts/skill_stats.sql (dkim_1024_pct_of_found) -->
 
 #### DKIM found (`check_dkim_selector`: the selector is published)
 
@@ -252,8 +252,8 @@ this list, so add no fact of your own there.
   <!-- source: CA/Browser Forum Baseline Requirements (Ballot SC-081), https://github.com/cabforum/servercert/blob/main/docs/BR.md -->
 - Let's Encrypt certificates last 90 days, and it recommends renewing every 60.
   <!-- source: Let's Encrypt FAQ, https://letsencrypt.org/docs/faq/ -->
-- Our numbers: of 600 domains we checked in October 2026, about 5% had a certificate expired or within 30 days of it.
-  <!-- source: DNS Doctor scans, October 2026, scripts/skill_stats.sql (tls_expired_or_expiring_count; 32 of 600 registered domains, with or without email) -->
+- Our numbers: of 722 domains we checked in November 2026, about 6% had a certificate expired or within 30 days of it.
+  <!-- source: DNS Doctor scans, November 2026, scripts/skill_stats.sql (tls_expired_or_expiring_count; 43 of 722 registered domains, with or without email) -->
 
 #### Domain registration expiring (`domain registration expires in`, `lookup_registration`)
 
@@ -263,8 +263,8 @@ this list, so add no fact of your own there.
   <!-- source: ICANN ERRP §2.2, https://www.icann.org/resources/pages/errp-2013-02-28-en -->
 - Auto-renew at your registrar reduces the risk of expiry; check that each renewal actually went through.
   <!-- source: ICANN ERRP §2.2 (DNS resolution is interrupted after expiry), https://www.icann.org/resources/pages/errp-2013-02-28-en -->
-- About 1 in 4 .com and .net domains is not renewed: the renewal rate was 75.2% in mid-2026.
+- About 1 in 4 .com and .net domains that come up for renewal is not renewed (75.2% renewed in mid-2026).
   <!-- source: Verisign Q3 2026 earnings release (Q2 2026 renewal rate), https://www.sec.gov/Archives/edgar/data/0001014473/000101447326000038/q32026earningsrelease.htm -->
 - About 50,000 lapsed domains are registered again by someone else every day, and can receive mail meant for the old owner.
-  <!-- source: Infoblox, H1 2026 dropcatch study, https://www.infoblox.com/blog/?p=13993 -->
+  <!-- source: Infoblox, H1 2026 dropcatch study, https://www.infoblox.com/blog/threat-intelligence/2026/08/drop-something-don-t-worry-someone-caught-it -->
 <!-- fact-bank:end -->
