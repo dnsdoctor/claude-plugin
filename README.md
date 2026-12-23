@@ -96,6 +96,17 @@ Add a custom connector with:
 - **Transport:** Streamable HTTP
 - **Auth:** none to start; Claude asks you to connect your DNS Doctor account when a request needs one
 
+### Grok Build and Cursor
+
+The same repository is the plugin for both: `.grok-plugin/plugin.json` for Grok Build,
+`.cursor-plugin/plugin.json` for Cursor. Same skills, same hosted server.
+
+- **Network:** the plugin talks to one address, `https://dnsdoctor.dev/mcp` (plus a short
+  `?via=` tag that says which plugin the call came from). It runs nothing on your
+  machine: no hooks, no scripts, no local server.
+- **Account:** optional. The twenty diagnosis tools work without one. The account tools ask you to sign
+  in to DNS Doctor in the browser; the plugin never asks for a key or a password.
+
 ### Any MCP client (standard config)
 
 ```json

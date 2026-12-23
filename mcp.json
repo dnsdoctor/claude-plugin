@@ -3,7 +3,7 @@
   "mcpServers": {
     "dns-doctor": {
       "type": "streamable-http",
-      "url": "https://dnsdoctor.dev/mcp"
+      "url": "https://dnsdoctor.dev/mcp?via=agent-plugin"
     }
   }
 }

@@ -558,9 +558,10 @@ guidance, subject to these rules and the user's request:
   if you can change the user's DNS (commands, a tool, a connector, API access),
   you can add the ownership-check TXT record for them yourself, and, when
   `agent.may_add` lists `dmarc` and the user asks or says yes, the DMARC record
-  where `_dmarc` holds no record at all (a TXT or a CNAME there: hands off),
-  working out how from the host's current documentation, only as `agent.says`
-  sets out: show the user the exact record and the zone it goes in, ask, and act
+  where `_dmarc` holds no record at all (a TXT or a CNAME published at `_dmarc`
+  itself, not a wildcard answer: hands off), working out how from the host's
+  current documentation, only as `agent.says` sets out: show the user the exact
+  record and the zone it goes in, ask, and act
   only after they say yes in the chat; read the existing records at that name
   first; add only that record, exactly as given. Every other record you show and
   the user publishes. Never edit, replace or delete a record, never add a second
