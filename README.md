@@ -18,10 +18,9 @@ plausible-looking string that silently fails.
 Plain-English explanations of problems found, when shown, and the website comparison in lookalike watch results are written by an AI model run by OpenAI. Pass/fail verdicts and every DNS record come from deterministic code, never from a model. AI input is capped at a small part of the lookalike threat score and of the email test's 10-point score; the email test's inbox estimate is based on an AI read.
 
 **Our own promotion in answers.** Some answers also mention DNS Doctor's own services. A scan or a
-lookalike check carries a link to our monitoring (its pricing or sign-up page), and a domain with no
-MX record gets a link to the preview of our mailbox for agents. For a connected account without a
-paid plan, an answer can include a short note about our paid plans with the price and a link to
-billing, for example when the free trial is about to end, when an alert email was not sent because
+lookalike check carries a link to our monitoring (its pricing or sign-up page). For a
+connected account without a paid plan, an answer can include a short note about our paid plans with
+the price and a link to billing, for example when the free trial is about to end, when an alert email was not sent because
 the trial is over, or when a DMARC record or the full reports need a paid plan.
 
 ## What's inside
