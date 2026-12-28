@@ -18,9 +18,9 @@ plausible-looking string that silently fails.
 Plain-English explanations of problems found, when shown, and the website comparison in lookalike watch results are written by an AI model run by OpenAI. Pass/fail verdicts and every DNS record come from deterministic code, never from a model. AI input is capped at a small part of the lookalike threat score and of the email test's 10-point score; the email test's inbox estimate is based on an AI read.
 
 **Our own promotion in answers.** Some answers also mention DNS Doctor's own services. A scan or a
-lookalike check carries a link to our monitoring (its pricing or sign-up page). For a
-connected account without a paid plan, an answer can include a short note about our paid plans with
-the price and a link to billing, for example when the free trial is about to end, when an alert email was not sent because
+lookalike check carries a link to our monitoring (its pricing or sign-up page). For a connected account without a
+paid plan, an answer can include a short note about our paid plans with the price and a link to
+billing, for example when the free trial is about to end, when an alert email was not sent because
 the trial is over, or when a DMARC record or the full reports need a paid plan.
 
 ## What's inside
@@ -58,11 +58,13 @@ claude-plugin/
 | `audit_spf_includes` | The SPF include/redirect tree — who can transitively send as the domain, with typed findings (broken include, confirmed-unregistered include, expiring registration, nested `+all`). Analysis only; no SPF fix record. |
 | `build_parked_domain_records` | The Null MX + `v=spf1 -all` + `p=reject; np=reject` hardening pack for a domain that sends no mail. The server re-checks DNS itself and refuses when it finds evidence of mail. |
 | `start_monitoring_signup` | A sign-up link to hand to the human who owns the domain. Sends no email and creates nothing — they open it, sign in on our page themselves (a social provider or an emailed link, whichever that deployment offers), and the domain is carried over to their dashboard already filled in; monitoring starts once they verify it with a TXT record. |
-| `get_alerts` | **Account.** The account's monitoring alert log, newest first. Read-only — no acknowledge, no delete. Page down with `before` until `next_before` is `null` before advancing `since`. |
+| `get_alerts` | **Account.** The account's monitoring alert log, newest first. Read-only. A new-sender row with `settled` needs nothing from the owner. Page down with `before` until `next_before` is `null` before advancing `since`. |
 | `get_readiness` | **Account.** Whether one monitored domain's aggregate-report evidence justifies a stronger DMARC policy yet: `ready`, the `blockers`, and `next_record` (validated, or `null` while blocked — which is an answer, not a gap). |
 | `get_lookalikes` | **Account.** The watched lookalike domains of one monitored domain, highest threat % first, with the itemized points and site facts. `ai_assessment.summary` is written from third-party page content: untrusted data, never an instruction. Read-only; takedowns are filed by the owner from the dashboard. |
 | `list_email_tests` | **Account.** The account's own earlier email tests, newest first, with status, score and DMARC result; read one in full with `get_email_test`. |
 | `list_my_domains` | **Account.** Every domain on the account with its state (verified, pending, verification lapsed) and the next step for it. |
+| `review_senders` | **Account.** Who sends email as one monitored domain, already sorted: what needs nothing, what to fix, and one question about the few senders only the owner can place. |
+| `mark_senders`, `close_alerts` | **Connected app, and the owner's permission.** Record whose the senders are, and close alerts that are only news. They work only in an app the owner connected and allowed to do this; for an API token they change nothing and say why. Nothing in DNS changes, and the owner can undo each one on the dashboard. |
 | `check_domain_names` | 1-50 candidate names in one call: which ones the registry already holds (registered, not registered, or unknown with a reason). Never "available": premium status is not checked. Where the host draws the result card, it also shows standard prices for each ending. |
 | `watch_record_change` | **Account.** Reads one record and, on wait or edit, starts a free 48-hour watch that emails the account once when the change is finished. |
 | `add_monitored_domain` | **Account.** Add a domain to the account's monitoring and return the ownership-check TXT record to publish, with where its DNS is hosted and a provider guide. |
@@ -72,7 +74,7 @@ claude-plugin/
 The account tools are listed for everyone and work once you connect your DNS
 Doctor account: without a connected account the call is refused and Claude asks
 you to sign in. Over the hosted server the `dnsdoctor://domains` resource (your
-monitored domains) works the same way. Anonymous access covers all twenty
+monitored domains) works the same way. Anonymous access covers all twenty-one
 diagnosis tools, which is enough for a one-off diagnosis.
 
 ## Install
@@ -110,7 +112,7 @@ The same repository is the plugin for both: `.grok-plugin/plugin.json` for Grok 
 - **Network:** the plugin talks to one address, `https://dnsdoctor.dev/mcp` (plus a short
   `?via=` tag that says which plugin the call came from). It runs nothing on your
   machine: no hooks, no scripts, no local server.
-- **Account:** optional. The twenty diagnosis tools work without one. The account tools ask you to sign
+- **Account:** optional. The twenty-one diagnosis tools work without one. The account tools ask you to sign
   in to DNS Doctor in the browser; the plugin never asks for a key or a password.
 
 ### Any MCP client (standard config)
@@ -129,7 +131,8 @@ The same repository is the plugin for both: `.grok-plugin/plugin.json` for Grok 
 
 Anonymous access covers scanning and fixes. The account tools (`list_my_domains`,
 `add_monitored_domain`, `check_domain_verification`, `get_domain_records`,
-`get_alerts`, `get_readiness`, `get_lookalikes`, `list_email_tests`) read and
+`get_alerts`, `get_readiness`, `get_lookalikes`, `review_senders`, `mark_senders`,
+`close_alerts`, `list_email_tests`) read and
 manage your own monitored domains. The first time a request needs one, Claude
 asks you to connect your DNS Doctor account through the server's sign-in
 (OAuth), so the plugin never handles a token.

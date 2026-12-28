@@ -19,7 +19,7 @@ on the next action, so the user never has to ask "what now?".
   that every real sender passes; no scan gives it.
 - **SPF is diagnose-only.** Relay SPF findings; never propose an SPF record or
   edit (not even `~all` to `-all`).
-- The user publishes every DNS change; you never change DNS for them.
+- The user approves and publishes every DNS change; nothing in DNS changes from the chat.
 - Plain words for a non-expert: see "Explain it for a non-expert" at the end of
   this skill.
 
